@@ -1,0 +1,20 @@
+## Test
+
+Both definitions of `y` apply when `x / 2` is 0.5, that is when `x` is 1.
+
+```catala
+declaration scope A:
+  input x content integer
+  output y content integer
+
+scope A:
+  definition y under condition x / 2 <= 0.5 consequence equals 42
+  definition y under condition x / 2 >= 0.5 consequence equals 24
+```
+
+```catala-test-cli
+$ catala proof --plugin-dir=_build/default/compiler/plugins/ --disable-counterexamples
+┌─[RESULT]─
+│ No errors found during the proof mode run.
+└─
+```

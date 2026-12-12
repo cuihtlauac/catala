@@ -524,8 +524,13 @@ let rec translate_op :
     app Arithmetic.mk_sub
   | (Mult_int_int | Mult_rat_rat | Mult_mon_rat | Mult_dur_int), _ ->
     app Arithmetic.mk_mul
-  | (Div_int_int | Div_rat_rat | Div_mon_rat | Div_mon_mon), _ ->
-    app2 Arithmetic.mk_div
+  | (Div_int_int | Div_mon_mon), _ ->
+    (* The result is a decimal: [mk_div] on two Z3 integers would round it *)
+    app2 (fun ctx a b ->
+        Arithmetic.mk_div ctx
+          (Arithmetic.Integer.mk_int2real ctx a)
+          (Arithmetic.Integer.mk_int2real ctx b))
+  | (Div_rat_rat | Div_mon_rat), _ -> app2 Arithmetic.mk_div
   | Lt, _ -> app2 Arithmetic.mk_lt
   | Lte, _ -> app2 Arithmetic.mk_le
   | Gt, _ -> app2 Arithmetic.mk_gt

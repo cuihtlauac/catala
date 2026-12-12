@@ -21,7 +21,26 @@ scope B:
 
 ```catala-test-cli
 $ catala proof --plugin-dir=_build/default/compiler/plugins/ --disable-counterexamples
-┌─[RESULT]─
-│ No errors found during the proof mode run.
+┌─[WARNING]─
+│
+│  [A.y] This variable might return an empty error:
+─➤ tests-extra/proof/bad/division-empty.catala_en:9.10-11:
+  │
+9 │   output y content integer
+  │          ‾
+Test
+Counterexample generation is disabled so none was generated.
+│
+└─
+┌─[WARNING]─
+│
+│  [B.y] This variable might return an empty error:
+─➤ tests-extra/proof/bad/division-empty.catala_en:16.10-11:
+   │
+16 │   output y content integer
+   │          ‾
+Test
+Counterexample generation is disabled so none was generated.
+│
 └─
 ```

@@ -16,7 +16,15 @@ scope Decision:
 
 ```catala-test-cli
 $ catala proof --plugin-dir=_build/default/compiler/plugins/ --disable-counterexamples
-┌─[RESULT]─
-│ No errors found during the proof mode run.
+┌─[WARNING]─
+│
+│  [Decision.y] This variable might return an empty error:
+─➤ tests-extra/proof/bad/topdef_unused-empty.catala_en:11.10-11:
+   │
+11 │   output y content integer
+   │          ‾
+Test
+Counterexample generation is disabled so none was generated.
+│
 └─
 ```

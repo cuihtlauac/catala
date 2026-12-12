@@ -382,7 +382,7 @@ let generate_verification_conditions_code_items
     BoundList.fold_left
       ~f:(fun vcs item _ ->
         match item with
-        | Topdef _ -> []
+        | Topdef _ -> vcs
         | ScopeDef (name, body) ->
           let is_selected_scope =
             match s with

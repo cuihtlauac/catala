@@ -1,0 +1,29 @@
+## Test
+
+Both `A.y` and `B.y` have a missing case, and a top-level definition is
+declared between the two scopes.
+
+```catala
+declaration scope A:
+  input x content integer
+  output y content integer
+
+scope A:
+  definition y under condition x < 5 consequence equals 0
+
+declaration k content integer equals 3
+
+declaration scope B:
+  input x content integer
+  output y content integer
+
+scope B:
+  definition y under condition x > 5 consequence equals 0
+```
+
+```catala-test-cli
+$ catala proof --plugin-dir=_build/default/compiler/plugins/ --disable-counterexamples
+┌─[RESULT]─
+│ No errors found during the proof mode run.
+└─
+```

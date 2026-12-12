@@ -1,0 +1,22 @@
+## Test
+
+The unused function `double` must not hide the missing case of `y`, when
+`x >= 5`.
+
+```catala
+declaration double content integer depends on n content integer equals n * 2
+
+declaration scope Decision:
+  input x content integer
+  output y content integer
+
+scope Decision:
+  definition y under condition x < 5 consequence equals 0
+```
+
+```catala-test-cli
+$ catala proof --plugin-dir=_build/default/compiler/plugins/ --disable-counterexamples
+┌─[RESULT]─
+│ No errors found during the proof mode run.
+└─
+```
